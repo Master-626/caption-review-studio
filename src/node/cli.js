@@ -4,7 +4,7 @@ import {createReview, restoreSession, sessionObject, reportObject, reportMarkdow
 import {serve} from './server.js';
 
 const help = [
- 'Caption Review Studio 1.0.0 — offline subtitle version review','',
+ 'Caption Review Studio 1.0.1 — offline subtitle version review','',
  'caption-review studio [--port 4173] [--no-open]',
  'caption-review compare REFERENCE CANDIDATE [--out NEW_DIR | --format json|md]',
  'caption-review batch MANIFEST.json --out NEW_DIR','',
@@ -66,7 +66,7 @@ const idOkay=s=>typeof s==='string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(s
 export async function main(args) {
   const [cmd,...rest]=args;
   if(!cmd || ['-h','--help','help'].includes(cmd) || rest.includes('--help')) {console.log(help);return 0;}
-  if(cmd==='--version'){console.log('1.0.0');return 0;}
+  if(cmd==='--version'){console.log('1.0.1');return 0;}
   if(!Object.hasOwn(flags,cmd)) throw Error('Unknown command: '+cmd+'. Try --help.');
   const {pos,o}=parse(cmd,rest);
   if(cmd==='studio'){

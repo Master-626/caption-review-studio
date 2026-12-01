@@ -16,10 +16,10 @@
 
 ### 离线安装
 
-需要 **Node.js 22.13 或更高版本**。从 [v1.0.0 Release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.0) 下载 `.tgz`，在下载目录运行：
+需要 **Node.js 22.13 或更高版本**。从 [v1.0.1 Release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.1) 下载 `.tgz`，在下载目录运行：
 
 ```sh
-npm install --global --offline --ignore-scripts ./caption-review-studio-1.0.0.tgz
+npm install --global --offline --ignore-scripts ./caption-review-studio-1.0.1.tgz
 caption-review studio
 ```
 

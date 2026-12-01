@@ -62,6 +62,10 @@ test('review a bilingual split, restore a note after reload, export a handoff an
   const fresh = await cleanPage(t);
   await fresh.locator('#open-import').click();
   await fresh.locator('#restore-file').setInputFiles(fixture('handoff.json', session));
+  // Selecting a file starts async reading, alignment and hash verification. The
+  // input event itself does not mean the imported decisions have been applied.
+  await fresh.locator('#import-dialog').waitFor({ state: 'hidden' });
+  await fresh.locator('#status').filter({ hasText: 'Restored review decisions' }).waitFor();
   await fresh.locator('#filter').selectOption('flagged');
   await fresh.locator('.group-row').first().click();
   assert.equal(await fresh.locator('#note').inputValue(), note);

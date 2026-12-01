@@ -1,6 +1,6 @@
 {
   "name": "caption-review-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "An offline subtitle version review desk for localization handoffs.",
   "type": "module",

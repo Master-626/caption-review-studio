@@ -22,7 +22,7 @@ for(const pass of ['first','second']){
   hashes.push(await sha(tar));
   if(pass==='first'){
     npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund','./'+pkg.filename],d);
-    assert.equal(npm(['exec','--offline','--','caption-review','--version'],d).trim(),'1.0.0');
+    assert.equal(npm(['exec','--offline','--','caption-review','--version'],d).trim(),'1.0.1');
     const installed=path.join(d,'node_modules/caption-review-studio');
     const report=JSON.parse(execFileSync(process.execPath,['bin/caption-review.js','compare','examples/harbor.reference.srt','examples/harbor.candidate.vtt'],{cwd:installed}));
     assert.equal(report.alignment.offsetMs,1200);assert.equal(report.summary.kinds.split,1);

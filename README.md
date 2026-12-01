@@ -16,10 +16,10 @@
 
 ### Run offline
 
-Install **Node.js 22.13 or later**. From the [v1.0.0 release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.0), download the installable tarball. In the download directory:
+Install **Node.js 22.13 or later**. From the [v1.0.1 release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.1), download the installable tarball. In the download directory:
 
 ```sh
-npm install --global --offline --ignore-scripts ./caption-review-studio-1.0.0.tgz
+npm install --global --offline --ignore-scripts ./caption-review-studio-1.0.1.tgz
 caption-review studio
 ```
 
