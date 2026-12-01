@@ -1,0 +1,39 @@
+{
+  "name": "caption-review-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline subtitle version review desk for localization handoffs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Master-626",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Master-626/caption-review-studio.git"
+  },
+  "homepage": "https://master-626.github.io/caption-review-studio/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "caption-review": "./bin/caption-review.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node --test test-browser/*.test.js",
+    "start": "node bin/caption-review.js studio",
+    "build:site": "node scripts/build-site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

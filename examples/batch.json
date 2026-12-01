@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "harbor",
+      "reference": "harbor.reference.srt",
+      "candidate": "harbor.candidate.vtt"
+    },
+    {
+      "id": "moved",
+      "reference": "moved.reference.srt",
+      "candidate": "moved.candidate.srt"
+    }
+  ]
+}

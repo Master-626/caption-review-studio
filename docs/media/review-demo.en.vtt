@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.718
+Open the local English SRT and Mandarin WebVTT pair.
+
+00:00:02.718 --> 00:00:06.462
+Focus on the split: one reference cue maps to two candidate cues.
+
+00:00:06.462 --> 00:00:11.717
+Keep the split, but leave a note for the localization delivery reviewer.
+
+00:00:11.717 --> 00:00:14.848
+Filter to flagged cues. Reload to check the saved review.
+
+00:00:14.848 --> 00:00:17.790
+Download the Markdown handoff or a portable review session.

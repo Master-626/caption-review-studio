@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:03,000
+Open the ferry log.
+
+2
+00:00:04,000 --> 00:00:06,000
+Read the harbor gauge.
+
+3
+00:00:07,000 --> 00:00:09,000
+Mark the depth in pencil.
+
+4
+00:00:10,000 --> 00:00:12,000
+Close the blue folder.
+
+5
+00:00:13,000 --> 00:00:15,000
+Signal the waiting crew.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Caption Review Studio · Cut comparison</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#inspector">Skip to selected group</a>
+<header class="bar"><div class="bar-inner">
+  <div class="brand"><img src="./mark.svg" alt="" width="36" height="36"> Caption Review Studio</div>
+  <span class="offline"><i></i><span id="processing-mode">Offline workspace</span></span>
+  <div class="top-actions">
+    <button id="open-import" class="plain"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 14V4h5l2 2h7v8z"/></svg>Open pair</button>
+    <button id="open-rules" class="plain" disabled><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 5h5m4 0h3M3 13h2m4 0h6"/><circle cx="10" cy="5" r="2"/><circle cx="7" cy="13" r="2"/></svg>Rules</button>
+    <button id="open-export" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 2v9m-3-3 3 3 3-3m-9 4v3h12v-3"/></svg>Export</button>
+  </div>
+</div></header>
+<main id="studio" data-ready="false">
+  <div class="title-row">
+    <div><h1>Cut comparison</h1><p id="pair-caption">Opening the local workspace…</p></div>
+    <div class="progress-block"><div><span id="review-count">0 / 0 reviewed</span><span id="review-percent"></span></div><progress id="progress" value="0" max="1" aria-label="Review progress"></progress></div>
+  </div>
+  <div id="message" hidden><span id="status" role="status" aria-live="polite"></span><button id="dismiss-status" aria-label="Dismiss message">×</button></div>
+  <section class="deck" aria-labelledby="deck-heading">
+    <div class="deck-head"><div class="deck-title"><svg class="tracks-icon" viewBox="0 0 25 21" aria-hidden="true"><path d="M2 4h8m4 0h8M2 10h4m4 0h13M2 16h12m4 0h5"/></svg><h2 id="deck-heading">Track alignment</h2></div>
+      <div class="deck-controls"><span id="offset-tag"></span><div class="seg"><button id="view-all" type="button" aria-pressed="true">Full cut</button><button id="view-group" type="button" aria-pressed="false">Focus</button></div></div>
+    </div>
+    <div class="chart"><div class="lane-names" aria-hidden="true"><span class="lane-a"><b>A</b>Reference</span><span class="lane-b"><b>B</b>Candidate</span></div><div id="plot" aria-label="Timeline. Select a cue to inspect its comparison group."></div></div>
+    <div class="deck-foot"><span><i class="swatch ref"></i><span id="ref-name">Reference</span></span><span><i class="swatch cand"></i><span id="cand-name">Candidate</span></span><span class="chart-hint" id="chart-hint"></span></div>
+  </section>
+  <div class="work-area">
+    <section class="queue" aria-labelledby="queue-heading">
+      <div class="section-head"><h2 id="queue-heading">Review queue</h2><span class="count" id="queue-count">0</span></div>
+      <div class="filters"><label class="sr" for="filter">Filter groups</label><select id="filter"><option value="all">All groups</option><option value="issues">QA findings</option><option value="structure">Structure changes</option><option value="pending">Pending review</option><option value="flagged">Flagged</option><option value="approved">Approved</option></select><span class="queue-meta" id="queue-meta"></span></div>
+      <div id="group-list" class="group-list" aria-label="Comparison groups"></div>
+      <div id="pager" hidden><button id="prev-page" type="button">Previous page</button><span id="page-state"></span><button id="next-page" type="button">Next page</button></div>
+    </section>
+    <section id="inspector" class="inspector" tabindex="-1" aria-labelledby="group-title">
+      <div class="inspect-head"><div class="inspect-title"><span id="selected-number"></span><h2 id="group-title">Group details</h2></div><span id="decision-state"></span></div>
+      <div id="detail-body" hidden>
+        <div class="compare-grid"><div class="track-col track-ref"><div class="track-head"><b>A</b>Reference</div><div id="ref-cues"></div></div><div class="track-col track-cand"><div class="track-head"><b>B</b>Candidate</div><div id="cand-cues"></div></div></div>
+        <div class="evidence"><div class="subhead"><h3>Match evidence</h3><span id="confidence"></span></div><div id="reasons"></div></div>
+        <div class="checks"><div class="subhead"><h3>Quality checks</h3><span id="issue-count"></span></div><div id="issues"></div></div>
+        <div class="review-box"><label for="note">Reviewer note</label><textarea id="note" rows="2" maxlength="4000" placeholder="Add context for the next reviewer…"></textarea>
+          <div class="decision-actions"><button id="approve" class="primary">Approve <kbd>A</kbd></button><button id="flag">Flag <kbd>F</kbd></button><button id="pending" class="plain">Reset decision</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><span id="storage-state">Review data stays in this browser.</span><button id="open-help">Keyboard shortcuts <kbd>?</kbd></button></footer>
+</main>
+<dialog id="import-dialog" aria-labelledby="import-heading"><div class="dialog-head"><h2 id="import-heading">Open a subtitle pair</h2><button class="close" aria-label="Close">×</button></div>
+  <p>Compare UTF-8 SRT or WebVTT files. Only the last pair is remembered here; export your decisions before replacing it.</p>
+  <form id="import-form"><label>Reference subtitle<input id="reference-file" type="file" accept=".srt,.vtt,text/vtt" required></label><label>Candidate subtitle<input id="candidate-file" type="file" accept=".srt,.vtt,text/vtt" required></label>
+    <p id="import-error" class="error" role="alert" hidden></p><div class="dialog-actions"><button id="load-demo" type="button">Open harbor example</button><button id="import-pair" class="primary">Compare pair</button></div></form>
+  <div class="recovery"><strong>Restore a review</strong><p>Open the same pair, then load its exported session JSON. A mismatched session will not replace your current work.</p><label class="file-btn">Restore session<input id="restore-file" type="file" accept=".json,application/json"></label></div>
+  <div class="local-setting"><label><input id="remember" type="checkbox" checked> Remember this workspace on this device</label><button id="forget" type="button">Forget saved copy</button></div>
+</dialog>
+<dialog id="rules-dialog" aria-labelledby="rules-heading"><div class="dialog-head"><h2 id="rules-heading">Review rules</h2><button class="close" aria-label="Close">×</button></div><p>Thresholds apply to candidate cues. Leave a QA field blank to disable that check.</p>
+  <form id="rules-form"><div id="rule-inputs" class="rule-grid"></div><label class="offset-label">Alignment offset (ms)<input type="number" id="offset-ms" step="1" placeholder="Automatic"></label><small>Candidate start minus reference start. This guides matching; it does not retime the export.</small>
+    <p id="rules-error" class="error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="reset-rules">Use defaults</button><button class="primary" id="apply-rules">Apply rules</button></div></form>
+</dialog>
+<dialog id="export-dialog" aria-labelledby="export-heading"><div class="dialog-head"><h2 id="export-heading">Export review</h2><button class="close" aria-label="Close">×</button></div><p id="export-summary"></p>
+  <div class="exports"><button id="download-report"><b>Review report</b><span>Markdown · human-readable handoff</span></button><button id="download-json"><b>Structured report</b><span>JSON · alignment, QA and decisions</span></button><button id="download-session"><b>Portable session</b><span>JSON · resume with the original pair</span></button><button id="download-candidate"><b>Candidate subtitle</b><span>Original format · no automatic fixes</span></button></div>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-heading"><div class="dialog-head"><h2 id="help-heading">Keyboard shortcuts</h2><button class="close" aria-label="Close">×</button></div><dl class="shortcuts"><div><dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>Next / previous group in this filter</dd></div><div><dt><kbd>A</kbd> / <kbd>F</kbd></dt><dd>Approve / flag selected group</dd></div><div><dt><kbd>N</kbd></dt><dd>Write a reviewer note</dd></div><div><dt><kbd>?</kbd> / <kbd>Esc</kbd></dt><dd>Open shortcuts / close a dialog</dd></div></dl></dialog>
+<noscript>This local workspace requires JavaScript. Use the CLI for a terminal-only review.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

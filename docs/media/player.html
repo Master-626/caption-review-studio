@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review a subtitle cut · Caption Review Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(20px,5vw,64px);font:17px/1.55 system-ui,sans-serif;background:#242743;color:#eaf0ee}main{max-width:1080px;margin:auto}a{color:#9eead7}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;line-height:1.05;margin:18px 0}.intro{max-width:700px;color:#cfd7dc}video{width:100%;height:auto;display:block;background:#181b31;margin:24px auto 18px;border:1px solid #646886;border-radius:10px}nav{display:flex;gap:22px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;color:#c2bfff;font-weight:bold}details{margin-top:22px}li+li{margin-top:.4rem}
+</style>
+<main>
+<div class="brand">Caption Review Studio</div>
+<h1>Review a subtitle cut</h1>
+<p class="intro">Follow a localization reviewer through a split cue: inspect the timing, flag the break, reopen the review and export the handoff. Recorded in the actual offline studio with the project's original harbor captions.</p>
+<video controls playsinline preload="metadata" poster="./studio.png" aria-label="A recorded subtitle review, with English captions">
+<source src="./review-demo.mp4" type="video/mp4">
+<track default kind="captions" srclang="en" label="English" src="./review-demo.en.vtt">
+</video>
+<nav aria-label="Demo downloads"><a href="./review-demo.mp4">Download recording (MP4)</a><a href="./review-demo.en.vtt">English captions (WebVTT)</a><a href="https://github.com/Master-626/caption-review-studio">Source and installation</a></nav>
+<details><summary>Text walkthrough</summary><ol>
+<li>The two tracks show the English reference and Mandarin candidate on one time axis.</li><li>Select a split group and switch the timeline to Focus. One reference cue aligns with two candidate cues.</li><li>Leave a reviewer note and flag the group. Filter to the flagged queue.</li><li>Reload the page. The flagged group and its note are still available on this device.</li><li>Open Export and download the Markdown handoff. A JSON session can also be restored against the same pair.</li>
+</ol></details>
+</main></html>
