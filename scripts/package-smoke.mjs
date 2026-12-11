@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {mkdtemp,readFile,mkdir} from 'node:fs/promises';
+import {mkdtemp,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,6 +21,7 @@ for(const pass of ['first','second']){
   assert.ok(pkg.files.every(f=>!/(^|\/)(node_modules|\.git|work)(\/|$)/.test(f.path)));
   hashes.push(await sha(tar));
   if(pass==='first'){
+    await writeFile(path.join(d,'package.json'),JSON.stringify({name:'caption-smoke-consumer',private:true}));
     npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund','./'+pkg.filename],d);
     assert.equal(npm(['exec','--offline','--','caption-review','--version'],d).trim(),'1.0.1');
     const installed=path.join(d,'node_modules/caption-review-studio');

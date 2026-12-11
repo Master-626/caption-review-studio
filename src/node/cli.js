@@ -9,7 +9,7 @@ const help = [
  'caption-review compare REFERENCE CANDIDATE [--out NEW_DIR | --format json|md]',
  'caption-review batch MANIFEST.json --out NEW_DIR','',
  'Review options: --rules FILE.json   --offset-ms SIGNED_INT   --session FILE.json (compare only)',
- '                --fail-on none|error|warning|open',
+ '                --fail-on none|error|warning|flagged|open',
  'Codes: 0 completed, 1 review gate failed (outputs kept), 2 input/IO error.',
  'A batch continues after a bad pair. Paths in a manifest are relative to the manifest.',
  'Outputs never overwrite an existing directory. See docs/cli.md for settings and examples.'
@@ -44,10 +44,11 @@ async function model(ref,cand,rules,offsetMs,session) {
   const [a,b]=await Promise.all([utf8(ref),utf8(cand)]);
   const m=await createReview(a,b,{refName:path.basename(ref),candName:path.basename(cand),
     rules:rules??session?.rules,offsetMs:offsetMs??session?.offsetMs??null});
-  if(session) restoreSession(m,session);
+  if(session!==undefined) restoreSession(m,session);
   return m;
 }
 function gate(m,level) {
+  if(level==='flagged')return m.alignment.groups.some(g=>m.decisions[g.id]?.status==='flagged');
   if(level==='open')return !m.alignment.groups.every(g=>m.decisions[g.id]?.status==='approved');
   if(level==='error')return m.issues.some(q=>q.severity==='error');
   return level==='warning' && m.issues.length>0;
@@ -65,7 +66,9 @@ async function emit(m,d) {
 const idOkay=s=>typeof s==='string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(s) && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s);
 export async function main(args) {
   const [cmd,...rest]=args;
-  if(!cmd || ['-h','--help','help'].includes(cmd) || rest.includes('--help')) {console.log(help);return 0;}
+  const separator=rest.indexOf('--');
+  const options=separator===-1?rest:rest.slice(0,separator);
+  if(!cmd || ['-h','--help','help'].includes(cmd) || options.includes('--help')) {console.log(help);return 0;}
   if(cmd==='--version'){console.log('1.0.1');return 0;}
   if(!Object.hasOwn(flags,cmd)) throw Error('Unknown command: '+cmd+'. Try --help.');
   const {pos,o}=parse(cmd,rest);
@@ -75,7 +78,7 @@ export async function main(args) {
     await serve(p,!o['no-open']);return 0;
   }
   const level=o['fail-on']||'none';
-  if(!['none','open','warning','error'].includes(level))throw Error('Invalid --fail-on level.');
+  if(!['none','open','flagged','warning','error'].includes(level))throw Error('Invalid --fail-on level.');
   const rules=o.rules?await json(o.rules):undefined, offsetMs=o['offset-ms']==null?null:int(o['offset-ms'],'Offset');
   if(cmd==='compare'){
     if(pos.length!==2 || (o.out && o.format) || (o.format && !['json','md'].includes(o.format)))throw Error('compare needs 2 paths and either --out NEW_DIR or --format json|md.');
