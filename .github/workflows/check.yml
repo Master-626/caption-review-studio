@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [22, 24]
+        node: [22, 24, 26]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts --no-audit
+      - run: npm run lint
       - run: npm test
+      - run: npm run build:site
       - run: node scripts/package-smoke.mjs
   browser:
     name: Chromium handoff
@@ -32,11 +34,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci --ignore-scripts --no-audit
       - run: npx --no-install playwright install --only-shell chromium
       - name: Ensure browser runtime libraries
         run: |
           node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();" || npx --no-install playwright install-deps chromium
       - run: npm run test:e2e
-      - run: npm run build:site

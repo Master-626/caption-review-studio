@@ -4,7 +4,17 @@
 
 ![Caption Review Studio cover featuring the real bilingual harbor review](docs/media/cover.png)
 
-**A second-cut review desk for localization teams.** One reference cue becomes two translated cues; the next two collapse into one. A row-by-row diff stops being useful. Caption Review Studio groups the cues by evidence and lets a reviewer decide what can ship.
+Compare two UTF-8 SRT or WebVTT subtitle tracks in a local browser or from the command line. The studio groups changes such as splits, merges and moves so you can inspect timing and quality findings, record decisions, and export a review handoff.
+
+### Run from source
+
+With **Node.js 22.13 or later**, run this from the repository root:
+
+```sh
+npm start
+```
+
+The studio opens at `http://127.0.0.1:4173` and loads the Harbor example. Use **Open pair** to review your own files. This command needs no dependency installation. Use `npm start -- --port 4180 --no-open` to choose a port and open the browser manually.
 
 ### Try a 60-second review
 
@@ -14,19 +24,13 @@
 
 ![Reviewing a split across two subtitle tracks](docs/media/studio.png)
 
-### Run offline
+### Install from a release
 
-Install **Node.js 22.13 or later**. From the [v1.0.1 release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.1), download the installable tarball. In the download directory:
+From the [v1.0.1 release](https://github.com/Master-626/caption-review-studio/releases/tag/v1.0.1), download the installable tarball. In the download directory:
 
 ```sh
 npm install --global --offline --ignore-scripts ./caption-review-studio-1.0.1.tgz
 caption-review studio
-```
-
-The command opens a loopback-only server at `127.0.0.1:4173`. To use another port or skip opening a browser, run `caption-review studio --port 4180 --no-open`. To run a source checkout, **no install step** is needed:
-
-```sh
-node bin/caption-review.js studio
 ```
 
 ### What comes out of a review?
@@ -45,7 +49,7 @@ node bin/caption-review.js compare examples/harbor.reference.srt examples/harbor
 node bin/caption-review.js batch examples/batch.json --out reports/drop01 --fail-on open
 ```
 
-The second command intentionally exits **1**: the sample groups have not been signed off. Outputs are still written. Malformed input exits **2**. See the [CLI cookbook](docs/cli.md) for restoring review sessions, batch failures and recovery.
+The batch example writes its reports and exits **1** because the sample groups are pending. With a saved session, use `--fail-on flagged` to exit **1** only when a reviewer flagged a group. Pending groups are allowed. Input and I/O errors exit **2**. See the [CLI cookbook](docs/cli.md) for session restore and batch recovery.
 
 ### Where it fits
 
@@ -55,13 +59,14 @@ Use your existing subtitle editor to author and retime. Use this desk between ed
 
 ```sh
 npm ci --ignore-scripts
+npm run lint
 npm test
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:e2e
 node scripts/package-smoke.mjs
 npm run build:site
 ```
 
-The first test command covers the shared engine and CLI. The browser tests use the **shipped server**, local file inputs and real downloads. The package smoke test packs twice, compares SHA-256, installs without registry access, and runs the installed CLI. [Media capture recipe](docs/media/README.md) · [Contributing](CONTRIBUTING.md).
+Lint checks JavaScript syntax using Node. The test suite covers the shared engine, CLI and local server. The browser tests use the **shipped server**, local file inputs and real downloads. The package smoke test packs twice, compares SHA-256, installs without registry access, and runs the installed CLI. [Media capture recipe](docs/media/README.md) · [Contributing](CONTRIBUTING.md).
 
 [MIT](LICENSE). Code, Harbor stories, fixtures and visual identity were created for this project with AI assistance. Screenshots and the silent, captioned walkthrough capture the running software; no film clips, stock footage or customer tracks are included.
